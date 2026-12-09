@@ -8,45 +8,53 @@
       content="Audit GitHub repositories, build launch kits, and run developer utilities in the ShipOS Workbench."
     />
     <meta name="color-scheme" content="dark" />
-    <title>ShipOS · GitHub Workbench</title>
+    <title>ShipOS v2 · GitHub Workbench</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./production.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
-    <header class="shell top">
-      <a class="brand" href="./" aria-label="ShipOS home"
-        ><span aria-hidden="true">↗</span> ShipOS</a
-      >
-      <a href="https://github.com/CodesbyFebin/Ship-Repo-OS"
-        >View on GitHub ↗</a
-      >
+    <header class="shell top v2-header">
+      <a class="brand" href="./" aria-label="ShipOS home"><span aria-hidden="true">↗</span> ShipOS v2</a>
+      <form id="address-form" class="address">
+        <label class="visually-hidden" for="address-repo">GitHub repository URL</label>
+        <input id="address-repo" required maxlength="180" placeholder="github.com/owner/repo" />
+        <button type="submit">Import repo</button>
+      </form>
+      <a class="github-link" href="https://github.com/CodesbyFebin/Ship-Repo-OS">GitHub ↗</a>
     </header>
-    <main class="shell">
+    <main class="shell v2-workspace">
+      <aside class="v2-sidebar">
+        <nav aria-label="Workspace shortcuts">
+          <strong>Workbench</strong>
+          <button type="button" data-open-tab="tab-audit">Repository audit</button>
+          <button type="button" data-open-tab="tab-kit">Launch kit</button>
+          <button type="button" data-open-tab="tab-tools">Utilities</button>
+          <button type="button" data-open-tab="tab-companions">Companion tools</button>
+          <button type="button" data-open-tab="tab-production">Production Studio</button>
+          <button type="button" data-open-tab="tab-media">Media studio</button>
+        </nav>
+        <fieldset class="themes">
+          <legend>Accent</legend>
+          <button type="button" data-theme="aurora" aria-label="Aurora" aria-pressed="true"></button>
+          <button type="button" data-theme="iris" aria-label="Iris" aria-pressed="false"></button>
+          <button type="button" data-theme="ocean" aria-label="Ocean" aria-pressed="false"></button>
+        </fieldset>
+      </aside>
+      <div class="v2-content">
       <section class="hero" aria-labelledby="title">
         <div class="hero-copy">
-          <p class="kicker">GITHUB WORKBENCH</p>
           <h1 id="title">Get your repo ready to ship.</h1>
-          <p>
-            Audit repository evidence, assemble a launch kit, and run everyday
-            developer utilities in your browser.
-          </p>
-          <a class="button" href="#workbench">Open Workbench ↓</a>
+          <p>Audit repository evidence, assemble a launch kit, and run developer utilities in your browser.</p>
         </div>
-        <img
-          src="./media/shipos-readme-banner.png"
-          width="1280"
-          height="640"
-          alt="ShipOS — Audit. Build. Ship."
-        />
+        <div class="stats" aria-label="Workbench catalog">
+          <div><strong>40</strong><span>Audit checks</span></div>
+          <div><strong>30</strong><span>Launch assets</span></div>
+          <div><strong>30</strong><span>Developer utilities</span></div>
+        </div>
       </section>
-      <div class="stats" aria-label="Workbench catalog">
-        <div><strong>40</strong><span>Audit checks</span></div>
-        <div><strong>30</strong><span>Launch assets</span></div>
-        <div><strong>30</strong><span>Developer utilities</span></div>
-      </div>
       <section id="workbench" aria-labelledby="workbench-title">
         <header class="section-head">
-          <p class="kicker">THE TOOLKIT</p>
           <h2 id="workbench-title">Repository Workbench</h2>
         </header>
         <div role="tablist" aria-label="Workbench sections" class="tabs">
@@ -89,6 +97,10 @@
           >
             Media
           </button>
+          <button type="button" id="tab-production" role="tab" aria-controls="production" aria-selected="false" tabindex="-1">
+            Production Studio
+          </button>
+          <button type="button" id="tab-companions" role="tab" aria-controls="companions" aria-selected="false" tabindex="-1">Companion tools</button>
         </div>
         <p id="message" role="status" aria-live="polite" hidden></p>
         <section
@@ -169,9 +181,10 @@
                 <h4 id="audit-score"></h4>
                 <p id="audit-counts"></p>
               </div>
-              <button id="save-audit" class="secondary">
-                Download audit JSON
-              </button>
+              <div>
+                <button id="save-audit" class="secondary">Download audit JSON</button>
+                <button id="save-audit-markdown" class="secondary">Download audit Markdown</button>
+              </div>
             </div>
             <label
               >Filter findings
@@ -263,6 +276,12 @@
             <button id="save-tool" class="secondary">Download output</button>
           </div>
         </section>
+        <section class="panel" id="companions" role="tabpanel" aria-labelledby="tab-companions" hidden>
+          <div id="companions-root"></div>
+        </section>
+        <section class="panel" id="production" role="tabpanel" aria-labelledby="tab-production" hidden>
+          <div id="production-root"></div>
+        </section>
         <section
           class="panel"
           id="media"
@@ -320,6 +339,7 @@
           >
         </p>
       </aside>
+      </div>
     </main>
     <footer class="shell">
       <span>ShipOS · MIT</span
