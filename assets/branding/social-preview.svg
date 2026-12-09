@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bgGrad)"/>
+  <circle cx="1000" cy="100" r="300" fill="rgba(139,92,246,0.15)"/>
+  <circle cx="1100" cy="500" r="200" fill="rgba(99,102,241,0.10)"/>
+  <text x="120" y="260" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white">ShipOS</text>
+  <text x="120" y="340" font-family="Arial, sans-serif" font-size="32" fill="rgba(255,255,255,0.8)">Open-Source Operating System for the Modern Web</text>
+  <text x="120" y="400" font-family="Arial, sans-serif" font-size="20" fill="rgba(255,255,255,0.5)">github.com/shipos/shipos</text>
+</svg>
