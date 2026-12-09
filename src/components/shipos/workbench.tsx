@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { Button, Card, TabPanel, Tabs } from "@/ui";
+import { auditMarkdown } from "@/lib/shipos/workbench/report.mjs";
 import { auditWorkbench } from "@/lib/shipos/workbench/checks.mjs";
 import { makeSnapshot, parseIdentity, readmePath } from "@/lib/shipos/workbench/evidence.mjs";
 import { buildPack } from "@/lib/shipos/workbench/pack.mjs";
@@ -170,7 +171,10 @@ export function Workbench({ onOpenVideo }: { onOpenVideo: () => void }) {
                   <option value="all">All findings</option><option value="fail">Failed</option><option value="unknown">Unknown</option><option value="pass">Passed</option><option value="n/a">Not applicable</option>
                 </select>
               </label>
-              <Button variant="outlined" onClick={() => downloadText("shipos-audit.json", JSON.stringify(audit, null, 2), "application/json")}>Download audit JSON</Button>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outlined" onClick={() => downloadText("shipos-audit.json", JSON.stringify(audit, null, 2), "application/json")}>Download audit JSON</Button>
+                <Button variant="outlined" onClick={() => downloadText("shipos-audit.md", auditMarkdown(audit), "text/markdown;charset=utf-8")}>Download audit Markdown</Button>
+              </div>
             </div>
             <ul className="divide-y divide-outline-variant">
               {audit.findings.filter((finding) => filter === "all" || finding.status === filter).map((finding) => (
