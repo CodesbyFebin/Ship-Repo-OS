@@ -1,4 +1,4 @@
-# ShipOS — The Universal Submission Engine
+# ShipOS v2 — The Universal Submission Engine
 
 Audit a GitHub repository, build a launch kit from evidence, and plan a demo you can record.
 
@@ -21,6 +21,10 @@ Audit a GitHub repository, build a launch kit from evidence, and plan a demo you
 [![Watchers](https://img.shields.io/github/watchers/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/watchers)
 [![Languages](https://img.shields.io/github/languages/count/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS)
 [![Built with TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/blob/main/tsconfig.json)
+
+## ShipOS v2 workspace
+
+The Ardia Nova–inspired workspace groups repository, production, and discovery workflows in a sidebar. Paste a GitHub URL into the address bar to open Launch Kit with the repository filled in. Use Ctrl+K or Command+K to find a workflow, and open the inspector for the active workflow and package status.
 
 ## Overview
 

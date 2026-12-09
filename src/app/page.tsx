@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cloud, Diamond, FileText, Film, Globe, Brain, Rocket, ScanLine, Wand2, Zap } from "@/ui/symbols";
-import type { IconGlyph } from "@/ui";
-import { Icon, Spinner, Tabs, toast } from "@/ui";
-import type { ProjectListItem, ProjectResponse } from "@/lib/shipos/types";
+import { Spinner, toast } from "@/ui";
+import { NovaShell, type WorkspaceMode } from "@/components/shipos/nova-shell";
 import { Workbench } from "@/components/shipos/workbench";
+import "./nova.css";
+import type { ProjectListItem, ProjectResponse } from "@/lib/shipos/types";
 import { Landing } from "@/components/shipos/landing";
 import { ShippingProgress } from "@/components/shipos/shipping-progress";
 import { Dashboard } from "@/components/shipos/dashboard";
@@ -203,47 +204,31 @@ export default function Home() {
     transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
   };
 
-  const modes: { id: ModeTab; label: string; icon: IconGlyph; hint: string }[] = [
-    { id: "workbench", label: "GitHub Workbench", icon: ScanLine, hint: "40 checks · 30 assets · 30 utilities" },
-    { id: "ship", label: "Full Package", icon: Rocket, hint: "README · demo · deck · report" },
-    { id: "audit", label: "Full Repo Auditor", icon: ScanLine, hint: "repo-wide 0-100 + ranked full-code fixes" },
-    { id: "optimizer", label: "Optimization Engine", icon: Wand2, hint: "SEO · AEO · GEO evidence and drafts" },
-    { id: "demo-maker", label: "Demo Maker", icon: Zap, hint: "repo URL → 5-min demo film" },
-    { id: "upgrade", label: "README Upgrader", icon: FileText, hint: "score → 100/100 README" },
-    { id: "video-studio", label: "Video Studio", icon: Film, hint: "Path A · cinematic WebM in-browser" },
-    { id: "render-cloud", label: "Render Cloud", icon: Cloud, hint: "Path B · 4K on free ZeroGPU" },
-    { id: "radar", label: "Competitor Radar", icon: Globe, hint: "repo-to-video field · how ShipOS wins" },
-    { id: "model-radar", label: "Model Radar", icon: Brain, hint: "100 free/open HF models · the $0 stack" },
-    { id: "pro", label: "PRO", icon: Diamond, hint: "unlock 100% + 4K" },
+  const modes: (WorkspaceMode & { id: ModeTab })[] = [
+    { id: "ship", label: "Full Package", icon: Rocket, group: "Repository", hint: "README, demo, deck, and report" },
+    { id: "workbench", label: "GitHub Workbench", icon: ScanLine, group: "Repository", hint: "Offline audit, launch assets, and developer utilities" },
+    { id: "audit", label: "Repo Auditor", icon: ScanLine, group: "Repository", hint: "Repository score and ranked fixes" },
+    { id: "optimizer", label: "Optimization Engine", icon: Wand2, group: "Repository", hint: "SEO, AEO, and GEO review" },
+    { id: "upgrade", label: "README Upgrader", icon: FileText, group: "Repository", hint: "README score and revised draft" },
+    { id: "demo-maker", label: "Demo Maker", icon: Zap, group: "Production", hint: "Timed storyboard, narration, and captions" },
+    { id: "video-studio", label: "Video Studio", icon: Film, group: "Production", hint: "Browser video preview and recording" },
+    { id: "render-cloud", label: "Render Cloud", icon: Cloud, group: "Production", hint: "Render setup and exportable workflow" },
+    { id: "radar", label: "Competitor Radar", icon: Globe, group: "Discovery", hint: "Repository video tool comparison" },
+    { id: "model-radar", label: "Model Radar", icon: Brain, group: "Discovery", hint: "Open model catalog" },
+    { id: "pro", label: "PRO", icon: Diamond, group: "Discovery", hint: "Subscription and demo options" },
   ];
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-4 sm:px-6">
-      {/* ── Mode switcher ──────────────────────────────────────────────────── */}
-      <p className="mb-3 text-center"><a className="text-primary underline" href="/repo-kit">Build a repository launch kit</a></p>
-      <nav aria-label="ShipOS modes" className="mb-4 flex justify-center">
-        <Tabs<ModeTab>
-          label="ShipOS modes"
-          items={modes.map((m) => ({
-            value: m.id,
-            label: (
-              <span className="flex items-center gap-2">
-                <Icon icon={m.icon} size="sm" />
-                <span>{m.label}</span>
-                <span className="hidden font-mono text-[10px] text-on-surface-variant lg:inline">
-                  {m.hint}
-                </span>
-              </span>
-            ),
-          }))}
-          value={mode as ModeTab}
-          onChange={(next) => {
-            if (next === "pro") setPricingOpen(true);
-            else setMode(next);
-          }}
-        />
-      </nav>
-
+    <NovaShell
+      modes={modes}
+      active={mode}
+      project={shipUrl ? { url: shipUrl, status: project?.status } : null}
+      onSelect={(id) => {
+        const next = modes.find(item => item.id === id)?.id;
+        if (next === "pro") setPricingOpen(true);
+        else if (next) setMode(next);
+      }}
+    >
       {restoring ? (
         <div className="flex min-h-[50vh] items-center justify-center gap-3 text-body-md text-on-surface-variant">
           <Spinner size="sm" label="Pulling ship log" />
@@ -337,6 +322,6 @@ export default function Home() {
 
       {/* PRO pricing — opened from the mode rail or any gated surface */}
       <PricingModal open={pricingOpen} onOpenChange={setPricingOpen} />
-    </main>
+    </NovaShell>
   );
 }
