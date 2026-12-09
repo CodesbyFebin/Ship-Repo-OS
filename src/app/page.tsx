@@ -5,6 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Cloud, Diamond, FileText, Film, Globe, Brain, Rocket, ScanLine, Wand2, Zap } from "@/ui/symbols";
 import { Spinner, toast } from "@/ui";
 import { NovaShell, type WorkspaceMode } from "@/components/shipos/nova-shell";
+import { CompanionDesk } from "@/components/shipos/production/companion-desk";
+import { companions } from "@/lib/shipos/production/companions.mjs";
+import { ProductionStudio } from "@/components/shipos/production/studio";
+import "@/components/shipos/production/studio.css";
 import { Workbench } from "@/components/shipos/workbench";
 import "./nova.css";
 import type { ProjectListItem, ProjectResponse } from "@/lib/shipos/types";
@@ -22,6 +26,7 @@ import { RenderCloud } from "@/components/shipos/studio/render-cloud";
 import { PricingModal } from "@/components/shipos/auditor/pricing-modal";
 import { isPro, useProHydrated, useProStore } from "@/lib/shipos/pro-store";
 
+type CompanionMode = `companion-${string}`;
 type View = "landing" | "shipping" | "dashboard";
 type Mode =
   | "ship"
@@ -29,6 +34,8 @@ type Mode =
   | "upgrade"
   | "audit"
   | "optimizer"
+  | CompanionMode
+  | "production-studio"
   | "demo-maker"
   | "video-studio"
   | "render-cloud"
@@ -210,11 +217,13 @@ export default function Home() {
     { id: "audit", label: "Repo Auditor", icon: ScanLine, group: "Repository", hint: "Repository score and ranked fixes" },
     { id: "optimizer", label: "Optimization Engine", icon: Wand2, group: "Repository", hint: "SEO, AEO, and GEO review" },
     { id: "upgrade", label: "README Upgrader", icon: FileText, group: "Repository", hint: "README score and revised draft" },
+    { id: "production-studio", label: "Production Studio", icon: Film, group: "Production", hint: "Capture, storyboards, visual assets, SEO, and release drafts" },
     { id: "demo-maker", label: "Demo Maker", icon: Zap, group: "Production", hint: "Timed storyboard, narration, and captions" },
     { id: "video-studio", label: "Video Studio", icon: Film, group: "Production", hint: "Browser video preview and recording" },
     { id: "render-cloud", label: "Render Cloud", icon: Cloud, group: "Production", hint: "Render setup and exportable workflow" },
     { id: "radar", label: "Competitor Radar", icon: Globe, group: "Discovery", hint: "Repository video tool comparison" },
     { id: "model-radar", label: "Model Radar", icon: Brain, group: "Discovery", hint: "Open model catalog" },
+    ...companions.map(({ id, name, summary }) => ({ id: `companion-${id}` as const, label: name, icon: Globe, group: "Companions" as const, hint: summary })),
     { id: "pro", label: "PRO", icon: Diamond, group: "Discovery", hint: "Subscription and demo options" },
   ];
 
@@ -234,6 +243,10 @@ export default function Home() {
           <Spinner size="sm" label="Pulling ship log" />
           pulling ship log…
         </div>
+      ) : mode.startsWith("companion-") ? (
+        <CompanionDesk key={mode} id={mode.slice("companion-".length)} onStudio={() => setMode("production-studio")} />
+      ) : mode === "production-studio" ? (
+        <ProductionStudio />
       ) : mode === "video-studio" || mode === "render-cloud" || mode === "demo-maker" ? (
         <AnimatePresence mode="wait">
           {mode === "video-studio" ? (

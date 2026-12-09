@@ -10,6 +10,7 @@
     <meta name="color-scheme" content="dark" />
     <title>ShipOS v2 · GitHub Workbench</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./production.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
@@ -29,6 +30,8 @@
           <button type="button" data-open-tab="tab-audit">Repository audit</button>
           <button type="button" data-open-tab="tab-kit">Launch kit</button>
           <button type="button" data-open-tab="tab-tools">Utilities</button>
+          <button type="button" data-open-tab="tab-companions">Companion tools</button>
+          <button type="button" data-open-tab="tab-production">Production Studio</button>
           <button type="button" data-open-tab="tab-media">Media studio</button>
         </nav>
         <fieldset class="themes">
@@ -94,6 +97,10 @@
           >
             Media
           </button>
+          <button type="button" id="tab-production" role="tab" aria-controls="production" aria-selected="false" tabindex="-1">
+            Production Studio
+          </button>
+          <button type="button" id="tab-companions" role="tab" aria-controls="companions" aria-selected="false" tabindex="-1">Companion tools</button>
         </div>
         <p id="message" role="status" aria-live="polite" hidden></p>
         <section
@@ -268,6 +275,12 @@
             </label>
             <button id="save-tool" class="secondary">Download output</button>
           </div>
+        </section>
+        <section class="panel" id="companions" role="tabpanel" aria-labelledby="tab-companions" hidden>
+          <div id="companions-root"></div>
+        </section>
+        <section class="panel" id="production" role="tabpanel" aria-labelledby="tab-production" hidden>
+          <div id="production-root"></div>
         </section>
         <section
           class="panel"
