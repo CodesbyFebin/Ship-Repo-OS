@@ -1,8 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { downloadRecording, startCanvasRecording } from "../../../lib/shipos/canvas-recording.mjs";
+import { createLocalBlobUrl, downloadRecording, startCanvasRecording } from "../../../lib/shipos/canvas-recording.mjs";
 import { dimensions } from "../../../lib/shipos/production/plan.mjs";
+
+const videoTypes = {
+  mp4: "video/mp4",
+  m4v: "video/x-m4v",
+  webm: "video/webm",
+  mov: "video/quicktime",
+  mkv: "video/x-matroska",
+  ogv: "video/ogg",
+  avi: "video/x-msvideo",
+} as const;
 
 type Take = { recorder: MediaRecorder; stream: MediaStream; discard: boolean; limit?: ReturnType<typeof setTimeout> };
 type CapturableVideo = HTMLVideoElement & { captureStream?: () => MediaStream };
@@ -40,7 +50,7 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
   useEffect(() => {
     const player = video.current;
     if (!media || !player) return;
-    const url = URL.createObjectURL(media);
+    const url = createLocalBlobUrl(media);
     player.src = url;
     return () => {
       player.removeAttribute("src");
@@ -48,13 +58,13 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
     };
   }, [media]);
 
-  function setVideo(blob: Blob) {
+  function setVideo(blob: Blob, suffix = blob.type.startsWith("video/mp4") ? "mp4" : "webm") {
     setMedia(blob);
     onMediaChange();
     setDuration(0);
     setStart(0);
     setEnd(0);
-    setExtension(blob.type.startsWith("video/mp4") ? "mp4" : "webm");
+    setExtension(suffix);
   }
 
   async function capture() {
@@ -209,8 +219,18 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
       <label>Import a video<input type="file" accept="video/*" disabled={busy} onChange={event => {
         const file = event.target.files?.[0];
         if (!file) return;
+        const suffix = file.name.split(".").at(-1)?.toLowerCase() ?? "";
+        if (!Object.hasOwn(videoTypes, suffix)) {
+          setMessage("Choose an MP4, M4V, WebM, MOV, MKV, OGV, or AVI video.");
+          return;
+        }
+        const type = videoTypes[suffix as keyof typeof videoTypes];
+        if (file.type && file.type !== "application/octet-stream" && !file.type.startsWith("video/")) {
+          setMessage("The selected file is not a recognized video.");
+          return;
+        }
         setMessage("");
-        setVideo(file);
+        setVideo(file.slice(0, file.size, type), suffix);
       }} /></label>
     </div>
     {media && <>
@@ -232,7 +252,7 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
         <button type="button" disabled={busy} onClick={still}>Download current frame</button>
         <button type="button" disabled={busy || !duration} onClick={exportCut}>Export framed cut</button>
         <button type="button" disabled={busy} onClick={() => {
-          downloadRecording(media, `shipos-source.${media instanceof File ? media.name.split(".").at(-1) || extension : extension}`);
+          downloadRecording(media, `shipos-source.${extension}`);
         }}>Download source video</button>
         {mode === "exporting" && <button type="button" onClick={() => activeExport.current?.cancel()}>Cancel export</button>}
       </div>
