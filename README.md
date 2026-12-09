@@ -66,6 +66,10 @@ Start with a repository URL for the live engines or run GitHub Workbench on loca
 
 See the [terminal GIF source](docs/media/workbench-demo.tape), [static banner](docs/media/shipos-readme-banner.png), [nine-second teaser](docs/media/repo-teaser.mp4), and [teaser captions](docs/media/repo-teaser.vtt). The three-minute [Recordly production guide](docs/demo-recording.md) includes the shot list, narration, and export settings.
 
+## Repository launch kit
+
+Open [`/repo-kit`](http://localhost:3000/repo-kit) on the running app and paste a public GitHub repository. The launch kit uses GitHub metadata, the recursive tree, and selected public source files to produce README, demo plans, marketing, slides, and YouTube copy. The spec shows the files behind each inferred command. Demo plans offer 60, 90, and 180 seconds. Use the [recording guide](docs/demo-recording.md) to turn a plan into a captured video. The kit previews and downloads drafts for review before publication.
+
 ## Quick start
 
 [Open the hosted Workbench](https://codesbyfebin.github.io/Ship-Repo-OS/) for browser audits, launch kits, utilities, and media. The local setup below runs the full Next.js app and its server-backed modes.

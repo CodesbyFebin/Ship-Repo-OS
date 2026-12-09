@@ -220,6 +220,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-4 sm:px-6">
       {/* ── Mode switcher ──────────────────────────────────────────────────── */}
+      <p className="mb-3 text-center"><a className="text-primary underline" href="/repo-kit">Build a repository launch kit</a></p>
       <nav aria-label="ShipOS modes" className="mb-4 flex justify-center">
         <Tabs<ModeTab>
           label="ShipOS modes"
