@@ -6,6 +6,7 @@ Open **GitHub Workbench** in the app to audit pasted evidence, build a launch ki
 
 ```bash
 node scripts/workbench.mjs audit /path/to/git-checkout
+node scripts/workbench.mjs audit . --format markdown > local-audit.md
 node scripts/workbench.mjs audit . --metadata ./github-settings.json --minimum 70
 node scripts/workbench.mjs pack --repo owner/repo --against . --out ./local-launch-pack
 node scripts/workbench.mjs tools
@@ -17,6 +18,8 @@ node scripts/workbench.mjs media --brand "Project title" --out ./local-brand-med
 Node.js 24 and Git are sufficient for the audit, pack, and utility commands. The media command also needs FFmpeg with librsvg and libx264. Supply a new output directory for each export. The launch kit and its conflict manifest are review drafts. Merge changes with existing files before committing them.
 
 ## Evidence and scoring
+
+Download an audit as JSON or Markdown in either Workbench interface. The Markdown report puts confirmed failures and findings that still need evidence first. Both downloads include all findings, regardless of the active filter.
 
 The CLI inventories tracked and non-ignored files that exist in the working tree. It reads the effective README and each workflow up to 512 KiB. The browser accepts paths, README text, workflow contents as a filename-to-text JSON object, and GitHub settings as a JSON object.
 

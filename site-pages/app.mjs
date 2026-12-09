@@ -1,4 +1,9 @@
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { CompanionLibrary } from "../src/components/shipos/production/companion-desk";
+import { ProductionStudio } from "../src/components/shipos/production/studio";
 import JSZip from "jszip";
+import { auditMarkdown } from "../src/lib/shipos/workbench/report.mjs";
 import { auditWorkbench } from "../src/lib/shipos/workbench/checks.mjs";
 import { makeSnapshot, parseIdentity, readmePath } from "../src/lib/shipos/workbench/evidence.mjs";
 import { buildPack } from "../src/lib/shipos/workbench/pack.mjs";
@@ -8,6 +13,10 @@ const el = (id) => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 let audit;
 let pack = [];
+const reactPanels = new Map([
+  ["tab-production", ["production-root", ProductionStudio]],
+  ["tab-companions", ["companions-root", CompanionLibrary]],
+]);
 
 function message(text = "", error = false) {
   const box = el("message");
@@ -22,6 +31,16 @@ function activate(tab, focus = false) {
     button.setAttribute("aria-selected", String(active));
     button.tabIndex = active ? 0 : -1;
     el(button.getAttribute("aria-controls")).hidden = !active;
+  }
+  for (const shortcut of document.querySelectorAll("[data-open-tab]")) {
+    if (shortcut.dataset.openTab === tab.id) shortcut.setAttribute("aria-current", "true");
+    else shortcut.removeAttribute("aria-current");
+  }
+  const reactPanel = reactPanels.get(tab.id);
+  if (reactPanel) {
+    const [root, Component] = reactPanel;
+    createRoot(el(root)).render(createElement(Component));
+    reactPanels.delete(tab.id);
   }
   message();
   if (focus) tab.focus();
@@ -122,6 +141,7 @@ function runAudit() {
 bind("audit-form", "submit", runAudit);
 el("audit-filter").addEventListener("change", showFindings);
 bind("save-audit", "click", () => download("shipos-audit.json", JSON.stringify(audit, null, 2), "application/json"));
+bind("save-audit-markdown", "click", () => download("shipos-audit.md", auditMarkdown(audit), "text/markdown;charset=utf-8"));
 bind("audit-example", "click", () => {
   el("inventory").value = "README.md\nLICENSE\nCONTRIBUTING.md\npackage.json\nbun.lock\ntests/example.test.js";
   el("readme").value = "# Example project\n\n## Overview\n\nA small sample for the ShipOS audit.\n\n## Quick start\n\nRun the project from a checkout.\n\n## Usage\n\nSee the example test.\n\n## License\n\nSee [LICENSE](LICENSE).";
@@ -139,8 +159,7 @@ async function request(url, text = false) {
   return text ? response.text() : response.json();
 }
 
-bind("import-form", "submit", async () => {
-  const identity = parseIdentity(el("import-slug").value);
+async function importRepository(identity) {
   message(`Importing ${identity.slug} from GitHub…`);
   const base = `https://api.github.com/repos/${identity.slug}`;
   const meta = await request(base);
@@ -174,7 +193,8 @@ bind("import-form", "submit", async () => {
   el("kit-description").value = (meta.description ?? "").slice(0, 300);
   runAudit();
   message(`Imported ${paths.length} paths from ${identity.slug}. Missing evidence stays unverified.`);
-});
+}
+bind("import-form", "submit", () => importRepository(parseIdentity(el("import-slug").value)));
 
 function selectOption(select, value, label) {
   select.add(new Option(label, value));
@@ -247,3 +267,22 @@ bind("tool-form", "submit", () => {
   el("tool-results").hidden = false;
 });
 bind("save-tool", "click", () => download(`shipos-${selectedTool().id}.txt`, el("tool-output").value, "text/plain"));
+
+activate(tabs[0]);
+for (const shortcut of document.querySelectorAll("[data-open-tab]")) {
+  shortcut.addEventListener("click", () => activate(el(shortcut.dataset.openTab), true));
+}
+for (const swatch of document.querySelectorAll("[data-theme]")) {
+  swatch.addEventListener("click", () => {
+    document.body.dataset.palette = swatch.dataset.theme;
+    for (const option of document.querySelectorAll("[data-theme]")) {
+      option.setAttribute("aria-pressed", String(option === swatch));
+    }
+  });
+}
+bind("address-form", "submit", () => {
+  const identity = parseIdentity(el("address-repo").value.trim().replace(/^(?:git@github\.com:|github\.com\/)/i, ""));
+  activate(el("tab-audit"), true);
+  el("import-slug").value = identity.slug;
+  return importRepository(identity);
+});

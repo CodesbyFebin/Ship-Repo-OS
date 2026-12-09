@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/pages.yml
       - site-pages/**
+      - src/components/shipos/production/**
+      - src/lib/shipos/production/**
+      - src/lib/shipos/canvas-recording.mjs
       - scripts/build-pages.mjs
       - src/lib/shipos/workbench/**
       - docs/media/**
