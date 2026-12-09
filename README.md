@@ -1,10 +1,30 @@
-# ShipOS — The Universal Submission Engine
+# ShipOS v2 — The Universal Submission Engine
 
-![ShipOS — Audit. Build. Ship.](docs/media/shipos-readme-banner.png)
+Audit a GitHub repository, build a launch kit from evidence, and plan a demo you can record.
 
-[Repository](https://github.com/CodesbyFebin/Ship-Repo-OS) · [Issues](https://github.com/CodesbyFebin/Ship-Repo-OS/issues) · [Pull requests](https://github.com/CodesbyFebin/Ship-Repo-OS/pulls) · [Looping GIF](docs/media/repo-preview.gif) · [MP4 teaser](docs/media/repo-teaser.mp4) · [Captions](docs/media/repo-teaser.vtt)
+![ShipOS terminal walkthrough showing a local audit, a version bump, and the Workbench utility count](docs/media/workbench-demo.gif)
 
-![Stars](https://img.shields.io/github/stars/CodesbyFebin/Ship-Repo-OS?style=flat-square) ![Forks](https://img.shields.io/github/forks/CodesbyFebin/Ship-Repo-OS?style=flat-square) ![Open issues](https://img.shields.io/github/issues/CodesbyFebin/Ship-Repo-OS?style=flat-square) ![Open pull requests](https://img.shields.io/github/issues-pr/CodesbyFebin/Ship-Repo-OS?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/CodesbyFebin/Ship-Repo-OS/main?style=flat-square) [![Repository checks](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml) ![License](https://img.shields.io/github/license/CodesbyFebin/Ship-Repo-OS?style=flat-square) ![Contributions welcome](https://img.shields.io/badge/PRs-welcome-10b981?style=flat-square)
+[Open Workbench](https://codesbyfebin.github.io/Ship-Repo-OS/) · [Quick start](#quick-start) · [100+ features](docs/feature-index.md) · [50+ README widgets](docs/readme-widgets.md) · [Three-minute recording guide](docs/demo-recording.md) · [Static banner](docs/media/shipos-readme-banner.png) · [Branding kit](assets/branding/dimension-specs.md)
+
+[![CI](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/stargazers)
+[![Forks](https://img.shields.io/github/forks/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/forks)
+[![License](https://img.shields.io/github/license/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/v/release/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/releases)
+[![Tag](https://img.shields.io/github/v/tag/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/tags)
+[![Repo size](https://img.shields.io/github/repo-size/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS)
+[![Top language](https://img.shields.io/github/languages/top/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS)
+[![Contributors](https://img.shields.io/github/contributors/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/graphs/contributors)
+[![Issues](https://img.shields.io/github/issues/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/issues)
+[![Pull requests](https://img.shields.io/github/issues-pr/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/pulls)
+[![Last commit](https://img.shields.io/github/last-commit/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/commits/main/)
+[![Watchers](https://img.shields.io/github/watchers/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/watchers)
+[![Languages](https://img.shields.io/github/languages/count/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS)
+[![Built with TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/blob/main/tsconfig.json)
+
+## ShipOS v2 workspace
+
+The Ardia Nova–inspired workspace groups repository, production, and discovery workflows in a sidebar. Paste a GitHub URL into the address bar to open Launch Kit with the repository filled in. Use Ctrl+K or Command+K to find a workflow, and open the inspector for the active workflow and package status.
 
 ## Overview
 
@@ -25,8 +45,7 @@ Start with a repository URL for the live engines or run GitHub Workbench on loca
 - [Architecture](#architecture), [project structure](#project-structure), and [tech stack](#tech-stack)
 - [Available scripts](#available-scripts) and [API examples](#api-examples)
 - [Testing and continuous integration](#testing-and-continuous-integration), [deployment](#deployment), and [security](#security)
-- [Repository statistics](#repository-statistics), [commit intelligence](#commit-intelligence), and [development history](#recent-development-history)
-- [Why this repository](#why-this-repository), [proof ledger](#proof-ledger), and [roadmap](#roadmap)
+- [Repository audit](#repository-audit), [proof ledger](#proof-ledger), and [roadmap](#roadmap)
 - [FAQ](#faq), [support](#support-and-community), and [contributing](#contributing)
 - [Changelog](#changelog), [acknowledgments](#acknowledgments), [star history](#star-history), and [license](#license)
 
@@ -38,7 +57,7 @@ Start with a repository URL for the live engines or run GitHub Workbench on loca
 | **Full Package** | Creates a README, demo script and storyboard, pitch deck, project report, viva prep, compliance checklist, claim ledger, and export bundle. Includes SEO and repo health scores. | [Pipeline](src/lib/shipos/pipeline.ts) |
 | **Full Repo Auditor** | Runs 50 deterministic checks, assigns an S–F grade, and returns ranked fixes with code. Categories are docs (25 points), code quality (25), security (20), DevOps (15), and community (15). Supports strictness levels and a zero-network file-list scan. | [Audit rules](src/lib/shipos/repo-audit.ts) |
 | **Optimization Engine** | Measures SEO, AEO, and GEO signals on a 0–100 scale. Its 54-point review pack includes description, topics, `agents.txt`, `llms.txt`, FAQ, JSON-LD, AI crawler guidance, and launch copy. Apply changes and rerun to measure results. | [Optimizer](src/lib/shipos/optimizer.ts) |
-| **Demo Maker** | Creates a 10-act film plan for 60, 150, or 300 seconds, with a brief, captions, and a scene editor. Uses an LLM-written voiceover script when available, with a deterministic fallback. Exports browser video and caption files or hands off to Render Cloud. | [Demo engine](src/lib/shipos/demo-engine.ts) |
+| **Demo Maker** | Creates a 10-act film plan for 60, 150, 180, or 300 seconds, with a brief, captions, and a scene editor. Uses an LLM-written voiceover script when available, with a deterministic fallback. Exports browser video and caption files or hands off to Render Cloud. | [Demo engine](src/lib/shipos/demo-engine.ts) |
 | **README Upgrader** | Audits a README across eight categories, produces an upgraded draft, and reports its score under the README rubric. | [Upgrader](src/lib/shipos/upgrader.ts) |
 | **Video Studio (Path A)** | Plays an editable cinematic scene schema on a canvas and exports WebM or MP4, depending on browser support. Keep the tab visible during export. | [Video Studio](src/components/shipos/studio/video-studio.tsx) |
 | **Render Cloud (Path B)** | Models a 4K workflow and its 300 GPU-second daily budget. Exports a Hugging Face Space bundle for GPU-assisted voiceover, banners, and captions, with Remotion and FFmpeg render steps. The app tracks progress through a time-based job simulation. | [Render worker](src/lib/shipos/render-worker.ts) · [Deployment bundle](src/lib/shipos/hf-bundle.ts) |
@@ -49,7 +68,11 @@ Start with a repository URL for the live engines or run GitHub Workbench on loca
 
 ### Publishing media
 
-The banner above is the committed 1280 × 640 PNG. The repository also includes an [SVG banner](docs/media/banner.svg), the GIF, the MP4 teaser, and WebVTT captions. The [Workbench guide](docs/workbench.md#publish-the-media) explains how to create your own media and publish it with a profile README or GitHub social preview. An [alternate capsule banner](https://capsule-render.vercel.app/api?type=waving&height=220&text=Ship-Repo-OS&fontSize=60&fontAlignY=36&desc=GitHub%20repository%20submission%20engine%20with%20provenance%20verification&descAlignY=58&descSize=16&color=0:0ea36d,100:5eead4&section=header&reversal=false) is available for the same project.
+See the [terminal GIF source](docs/media/workbench-demo.tape), [static banner](docs/media/shipos-readme-banner.png), [nine-second teaser](docs/media/repo-teaser.mp4), and [teaser captions](docs/media/repo-teaser.vtt). The three-minute [Recordly production guide](docs/demo-recording.md) includes the shot list, narration, and export settings.
+
+## Repository launch kit
+
+Open [`/repo-kit`](http://localhost:3000/repo-kit) on the running app and paste a public GitHub repository. The launch kit uses GitHub metadata, the recursive tree, and selected public source files to produce README, demo plans, marketing, slides, and YouTube copy. The spec shows the files behind each inferred command. Demo plans offer 60, 90, and 180 seconds. Use the [recording guide](docs/demo-recording.md) to turn a plan into a captured video. The kit previews and downloads drafts for review before publication.
 
 ## Quick start
 
@@ -241,56 +264,9 @@ To publish a GitHub release, dispatch the [release workflow](.github/workflows/r
 
 Run the server as a trusted single-instance demo. The shared job, project, and demo license APIs require an authentication and authorization layer for public multi-tenant use. `/api/apikeys` is an exception: it requires `SHIPOS_ADMIN_TOKEN` and never lists full key material. Keep live credentials out of source control and report vulnerabilities privately using the [security policy](SECURITY.md).
 
-## Repository statistics
+## Repository audit
 
-| Metric | Where to check |
-| --- | --- |
-| Stars and forks | Live badges above or the [GitHub repository](https://github.com/CodesbyFebin/Ship-Repo-OS). The supplied November 10 snapshot recorded zero of each. |
-| Commit count and contributors | [Main history](https://github.com/CodesbyFebin/Ship-Repo-OS/commits/main/) and the dated snapshot below. |
-| Languages | The supplied November 10 snapshot reported 71% TypeScript and 29% JavaScript. See the [repository language breakdown](https://github.com/CodesbyFebin/Ship-Repo-OS) for current figures. |
-| Automation and tests | [CI](.github/workflows/ci.yml), [CodeQL](.github/workflows/codeql.yml), [tagged releases](.github/workflows/release.yml), and the [Workbench regression suite](tests/workbench.test.mjs). |
-| License | [MIT](LICENSE). |
-
-## Commit intelligence
-
-The November 10, 2026 snapshot at [`724a8c7`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/724a8c752d1555a4cdca7be2f0f75cc9b061a6d9) contains 18 commits: eight dependency PR merges, eight Dependabot update commits, and two initial ShipOS commits. None of those 18 commit subjects uses a Conventional Commit prefix. The original snapshot did not resolve authors. The list below uses the repository's public commit author records.
-
-### Recent development history
-
-<details>
-<summary>Show the 18 commits in the November 10 snapshot</summary>
-
-| Commit | Type | Message | Author | Date |
-| --- | --- | --- | --- | --- |
-| [`724a8c7`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/724a8c752d1555a4cdca7be2f0f75cc9b061a6d9) | Merge | Merge pull request #8 from CodesbyFebin/dependabot/bun/radix-ui/react-dropdown-menu-2.2.1 | Febin Francis | 2026-11-10 |
-| [`4d4b01b`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/4d4b01bd228081547a22c79151f8d9bdcf7c0ab9) | Merge | Merge pull request #6 from CodesbyFebin/dependabot/bun/radix-ui/react-toggle-1.2.1 | Febin Francis | 2026-11-10 |
-| [`54afe5c`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/54afe5c968bbf7666747ebddc089389fe21462b3) | Dependency update | Bump @radix-ui/react-toggle from 1.1.10 to 1.2.1 | dependabot[bot] | 2026-11-10 |
-| [`40985a4`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/40985a4cb457b4e0f89077832f62b7da09018146) | Dependency update | Bump @radix-ui/react-dropdown-menu from 2.1.16 to 2.2.1 | dependabot[bot] | 2026-11-10 |
-| [`54d1a8a`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/54d1a8ad8ab9bdbe56e95669afb3286d5a717958) | Merge | Merge pull request #7 from CodesbyFebin/dependabot/bun/zustand-5.1.0 | Febin Francis | 2026-11-10 |
-| [`9367127`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/936712760d9e03cabbe175f4383cde2be9362499) | Merge | Merge pull request #5 from CodesbyFebin/dependabot/bun/radix-ui/react-progress-1.2.1 | Febin Francis | 2026-11-10 |
-| [`4e68a0c`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/4e68a0c3fa07801c2eed25cff9ca75093709b875) | Merge | Merge pull request #4 from CodesbyFebin/dependabot/bun/next-auth-4.24.15 | Febin Francis | 2026-11-10 |
-| [`96f73d5`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/96f73d5668325367a42868b362be59ae7110c668) | Merge | Merge pull request #3 from CodesbyFebin/dependabot/bun/input-otp-1.5.0 | Febin Francis | 2026-11-10 |
-| [`305714c`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/305714cdd9883e92fd8aa74de3b9845d826dac7d) | Merge | Merge pull request #2 from CodesbyFebin/dependabot/github_actions/actions/setup-node-7.1.0 | Febin Francis | 2026-11-10 |
-| [`95481e2`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/95481e22fa100bf63bdfb43e0ab3b42cdc75d976) | Merge | Merge pull request #1 from CodesbyFebin/dependabot/github_actions/actions/checkout-7.0.1 | Febin Francis | 2026-11-10 |
-| [`ad18c3a`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/ad18c3a4c9c78f9c439b34dd4e35eec959de249f) | Dependency update | Bump zustand from 5.0.10 to 5.1.0 | dependabot[bot] | 2026-11-10 |
-| [`8c71bf2`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/8c71bf23e546cc100e258f30108cec4275f3d788) | Dependency update | Bump @radix-ui/react-progress from 1.1.8 to 1.2.1 | dependabot[bot] | 2026-11-10 |
-| [`8dbdc84`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/8dbdc844dcd27f5ad6790102fd24e163d24f5ff2) | Dependency update | Bump next-auth from 4.24.13 to 4.24.15 | dependabot[bot] | 2026-11-10 |
-| [`b0d6225`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/b0d6225b8c6a95f1c2a1bca919aca97136dc205c) | Dependency update | Bump input-otp from 1.4.2 to 1.5.0 | dependabot[bot] | 2026-11-10 |
-| [`45894fd`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/45894fdd31d3055d53a8cc82cf274540c0364ed8) | Dependency update | Bump actions/setup-node from 4.4.0 to 7.1.0 | dependabot[bot] | 2026-11-10 |
-| [`c5b11cf`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/c5b11cfb6d377b926213deb6f47129ffed3f1b3e) | Dependency update | Bump actions/checkout from 4.2.2 to 7.0.1 | dependabot[bot] | 2026-11-10 |
-| [`f5f3040`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/f5f304052b1aee16be29d0f5c2d031c9dcef8a49) | Project setup | Ship ShipOS 1.1.0 and GitHub Workbench | Febin Francis | 2026-11-10 |
-| [`7830904`](https://github.com/CodesbyFebin/Ship-Repo-OS/commit/7830904b693ffb53607628cf1c249fc1c16ee841) | Project setup | Initialize ShipOS repository | Febin Francis | 2026-11-10 |
-
-</details>
-
-## Why this repository
-
-| Need | What ShipOS provides |
-| --- | --- |
-| Repeatable setup | A frozen install, documented SQLite setup, and a local CLI. |
-| Traceable results | Source-linked evidence, deterministic checks, and a claim ledger in the full package. |
-| Reviewable launches | One workbench for docs, settings recommendations, scripts, and media drafts. |
-| Open development | Public history, CI results, issues, and pull requests. |
+At `a69dec9`, the local Workbench audit scored **83/100**. It found **33 passing, 0 failing, and 7 unverified checks** using checkout evidence. Review the [audit notes](docs/readme-upgrade-audit.md) for the gaps and reproduction command.
 
 ## Proof ledger
 
@@ -337,7 +313,7 @@ The source is available under the MIT License. Browser WebM export and the offli
 <details>
 <summary>How do I verify the figures in this README?</summary>
 
-Use the Proof Ledger for code and capability claims, the badges and GitHub Actions for live signals, and the dated commit table for the historical snapshot.
+Use the Proof Ledger for code and capability claims, the badges and GitHub Actions for live signals, and the audit notes for the local baseline.
 
 </details>
 

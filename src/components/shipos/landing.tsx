@@ -16,12 +16,11 @@ import {
   PieChart,
   Rocket,
   ShieldCheck,
-  Anchor as Ship,
   Star,
   Trash2,
   X,
 } from "@/ui/symbols";
-import { Badge, Button, ButtonLink, Card, Chip, ChipGroup, Icon, IconButton, Status, TextField } from "@/ui";
+import { Badge, Button, Card, Chip, ChipGroup, Icon, IconButton, Status, TextField } from "@/ui";
 import type { ProjectListItem } from "@/lib/shipos/types";
 import { DEFAULT_PRESET, PRESETS } from "@/lib/shipos/presets";
 import { cn } from "@/lib/utils";
@@ -149,49 +148,14 @@ export function Landing({
 
   return (
     <div className="flex flex-col gap-12">
-      {/* ── Sticky header ─────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 -mx-4 bg-surface/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-small bg-primary text-on-primary">
-              <Icon icon={Ship} size="sm" />
-            </span>
-            <span className="font-mono text-title-lg text-on-surface">ShipOS</span>
-            <Badge tone="primary" variant="outlined" className="font-mono">
-              v3.0
-            </Badge>
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/vercel/next.js"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-1.5 font-mono text-label-md text-on-surface-variant transition-colors hover:text-on-surface md:inline-flex"
-            >
-              <Icon icon={Code2} size="sm" />
-              github.com/vercel/next.js
-            </a>
-            <ButtonLink
-              href="https://github.com"
-              external
-              variant="outlined"
-              size="xs"
-              icon={Star}
-            >
-              Star on GitHub
-            </ButtonLink>
-          </div>
-        </div>
-      </header>
-
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <FadeIn className="flex flex-col items-center gap-5 pt-6 text-center">
         <p className="font-mono text-label-md tracking-widest text-on-surface-variant">
-          {"// ZERO-TRUST SUBMISSION ENGINE"}
+          Repository workspace
         </p>
         <h1 className="max-w-3xl text-display-md text-on-surface">
           One URL. Every Artifact.{" "}
-          <span className="text-primary">Zero Lies.</span>
+          <span className="text-primary">Ready to ship.</span>
         </h1>
         <p className="max-w-2xl text-body-lg text-on-surface-variant">
           Paste a GitHub repo. ShipOS ingests it, verifies every claim against real
