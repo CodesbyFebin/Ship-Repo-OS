@@ -46,3 +46,20 @@ test("all ten distinct companion entries use explicit web addresses", () => {
   assert.throws(() => companionUrl("http://example.com/tool"));
   assert.throws(() => companionUrl("https://user:password@example.com/tool"));
 });
+
+test("HTML preflight parses supplied markup without a browser DOM", async () => {
+  const { auditHtml } = await import("../src/lib/shipos/production/seo.mjs");
+  const result = Object.fromEntries(auditHtml(`
+    <title>Launch &amp; Demo</title><meta name="robots" content="noindex">
+    <link rel="alternate canonical" href="https://example.com/demo">
+    <h1>Launch</h1><img src="/picture" alt=""><img src="/missing-alt">
+    <template><h1>An inert second heading</h1></template>
+    <script type="application/ld+json">{"name":"Launch"}</script>
+  `).map(([key, pass, detail]) => [key, { pass, detail }]));
+  assert.deepEqual(result.Title, { pass: true, detail: "Launch & Demo" });
+  assert.equal(result["Canonical URL"].pass, true);
+  assert.equal(result["Primary heading"].pass, true);
+  assert.equal(result["Robots directive"].pass, false);
+  assert.equal(result["Image alt attributes"].pass, false);
+  assert.equal(result["Structured data"].pass, true);
+});

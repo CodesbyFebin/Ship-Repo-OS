@@ -8,7 +8,7 @@ type Take = { recorder: MediaRecorder; stream: MediaStream; discard: boolean; li
 type CapturableVideo = HTMLVideoElement & { captureStream?: () => MediaStream };
 
 export function MediaDesk({ accent, background, format, onMediaChange }: { accent: string; background: string; format: string; onMediaChange: () => void }) {
-  const [source, setSource] = useState("");
+  const [media, setMedia] = useState<Blob | null>(null);
   const [extension, setExtension] = useState("webm");
   const [duration, setDuration] = useState(0);
   const [start, setStart] = useState(0);
@@ -21,7 +21,6 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
   const activeTake = useRef<Take | null>(null);
   const activeExport = useRef<ReturnType<typeof startCanvasRecording> | null>(null);
   const alive = useRef(false);
-  const asset = useRef<{ blob: Blob; url: string } | null>(null);
 
   useEffect(() => {
     alive.current = true;
@@ -35,15 +34,22 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
         if (take.recorder.state !== "inactive") take.recorder.stop();
         take.stream.getTracks().forEach(track => track.stop());
       }
-      if (asset.current) URL.revokeObjectURL(asset.current.url);
     };
   }, []);
 
+  useEffect(() => {
+    const player = video.current;
+    if (!media || !player) return;
+    const url = URL.createObjectURL(media);
+    player.src = url;
+    return () => {
+      player.removeAttribute("src");
+      URL.revokeObjectURL(url);
+    };
+  }, [media]);
+
   function setVideo(blob: Blob) {
-    const url = URL.createObjectURL(blob);
-    if (asset.current) URL.revokeObjectURL(asset.current.url);
-    asset.current = { blob, url };
-    setSource(url);
+    setMedia(blob);
     onMediaChange();
     setDuration(0);
     setStart(0);
@@ -207,8 +213,8 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
         setVideo(file);
       }} /></label>
     </div>
-    {source && <>
-      <video key={source} controls={mode !== "exporting"} playsInline ref={video} src={source} onDurationChange={event => {
+    {media && <>
+      <video controls={mode !== "exporting"} playsInline ref={video} onDurationChange={event => {
         const seconds = event.currentTarget.duration;
         if (Number.isFinite(seconds)) {
           setDuration(seconds);
@@ -226,7 +232,7 @@ export function MediaDesk({ accent, background, format, onMediaChange }: { accen
         <button type="button" disabled={busy} onClick={still}>Download current frame</button>
         <button type="button" disabled={busy || !duration} onClick={exportCut}>Export framed cut</button>
         <button type="button" disabled={busy} onClick={() => {
-          if (asset.current) downloadRecording(asset.current.blob, `shipos-source.${asset.current.blob instanceof File ? asset.current.blob.name.split(".").at(-1) || extension : extension}`);
+          downloadRecording(media, `shipos-source.${media instanceof File ? media.name.split(".").at(-1) || extension : extension}`);
         }}>Download source video</button>
         {mode === "exporting" && <button type="button" onClick={() => activeExport.current?.cancel()}>Cancel export</button>}
       </div>

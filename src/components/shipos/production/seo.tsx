@@ -3,35 +3,7 @@
 import { useState } from "react";
 import { downloadRecording } from "../../../lib/shipos/canvas-recording.mjs";
 
-function auditHtml(source: string) {
-  if (!source.trim()) throw new Error("Paste HTML to inspect.");
-  const doc = document.createElement("template");
-  doc.innerHTML = source;
-  const page = doc.content;
-  const metadata = (name: string) => Array.from(page.querySelectorAll("meta")).find(meta =>
-    (meta.getAttribute("name") || meta.getAttribute("property"))?.toLowerCase() === name)?.getAttribute("content")?.trim();
-  const title = page.querySelector("title")?.textContent?.trim();
-  const description = metadata("description");
-  const canonical = page.querySelector('link[rel~="canonical" i]')?.getAttribute("href")?.trim();
-  const h1 = page.querySelectorAll("h1").length;
-  const images = Array.from(page.querySelectorAll("img"));
-  const missingAlt = images.filter(image => !image.hasAttribute("alt")).length;
-  const jsonLd = Array.from(page.querySelectorAll('script[type="application/ld+json" i]'));
-  const badJson = jsonLd.filter(node => { try { JSON.parse(node.textContent ?? ""); return false; } catch { return true; } });
-  const robots = metadata("robots");
-  const social = ["og:title", "og:description", "og:image"].filter(name => !metadata(name));
-  const absoluteCanonical = canonical ? /^https?:\/\/[^/\s]+/i.test(canonical) : false;
-  return [
-    ["Title", Boolean(title), title || "Add a descriptive page title."],
-    ["Meta description", Boolean(description), description || "Describe this page in one or two sentences."],
-    ["Canonical URL", absoluteCanonical, canonical || "Add an absolute canonical URL."],
-    ["Primary heading", h1 === 1, `${h1} H1 elements found.`],
-    ["Image alt attributes", missingAlt === 0, `${missingAlt} of ${images.length} images lack an alt attribute.`],
-    ["Robots directive", !/\b(?:noindex|none)\b/i.test(robots || ""), robots || "No meta robots directive found."],
-    ["Social previews", social.length === 0, social.length ? `Missing ${social.join(", ")}.` : "Title, description and image are present."],
-    ["Structured data", Boolean(jsonLd.length) && badJson.length === 0, `${jsonLd.length} JSON-LD blocks, ${badJson.length} with syntax errors.`],
-  ] as const;
-}
+import { auditHtml } from "../../../lib/shipos/production/seo.mjs";
 
 export function SeoDesk() {
   const [source, setSource] = useState("");
