@@ -54,6 +54,7 @@ Start with a repository URL for the live engines or run GitHub Workbench on loca
 | Mode | What it does | Implementation |
 | --- | --- | --- |
 | **GitHub Workbench** | 40 evidence checks, 30 launch assets, and 30 runnable utilities. Exports a profile README, banner previews, and launch files. The local CLI produces GIF, MP4, and WebVTT media. | [Workbench guide](docs/workbench.md) |
+| **Production Studio** | Build a timed storyboard, record and edit footage, export film and design assets, check page HTML, and prepare release drafts. The workspace includes individual entries for all ten companion projects. | [Production Studio and companions](docs/production-studio.md) |
 | **Full Package** | Creates a README, demo script and storyboard, pitch deck, project report, viva prep, compliance checklist, claim ledger, and export bundle. Includes SEO and repo health scores. | [Pipeline](src/lib/shipos/pipeline.ts) |
 | **Full Repo Auditor** | Runs 50 deterministic checks, assigns an S–F grade, and returns ranked fixes with code. Categories are docs (25 points), code quality (25), security (20), DevOps (15), and community (15). Supports strictness levels and a zero-network file-list scan. | [Audit rules](src/lib/shipos/repo-audit.ts) |
 | **Optimization Engine** | Measures SEO, AEO, and GEO signals on a 0–100 scale. Its 54-point review pack includes description, topics, `agents.txt`, `llms.txt`, FAQ, JSON-LD, AI crawler guidance, and launch copy. Apply changes and rerun to measure results. | [Optimizer](src/lib/shipos/optimizer.ts) |

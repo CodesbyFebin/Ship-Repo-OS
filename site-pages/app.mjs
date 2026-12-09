@@ -1,3 +1,7 @@
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { CompanionLibrary } from "../src/components/shipos/production/companion-desk";
+import { ProductionStudio } from "../src/components/shipos/production/studio";
 import JSZip from "jszip";
 import { auditMarkdown } from "../src/lib/shipos/workbench/report.mjs";
 import { auditWorkbench } from "../src/lib/shipos/workbench/checks.mjs";
@@ -9,6 +13,10 @@ const el = (id) => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 let audit;
 let pack = [];
+const reactPanels = new Map([
+  ["tab-production", ["production-root", ProductionStudio]],
+  ["tab-companions", ["companions-root", CompanionLibrary]],
+]);
 
 function message(text = "", error = false) {
   const box = el("message");
@@ -27,6 +35,12 @@ function activate(tab, focus = false) {
   for (const shortcut of document.querySelectorAll("[data-open-tab]")) {
     if (shortcut.dataset.openTab === tab.id) shortcut.setAttribute("aria-current", "true");
     else shortcut.removeAttribute("aria-current");
+  }
+  const reactPanel = reactPanels.get(tab.id);
+  if (reactPanel) {
+    const [root, Component] = reactPanel;
+    createRoot(el(root)).render(createElement(Component));
+    reactPanels.delete(tab.id);
   }
   message();
   if (focus) tab.focus();

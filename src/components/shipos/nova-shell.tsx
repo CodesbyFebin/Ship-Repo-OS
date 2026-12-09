@@ -9,11 +9,11 @@ export type WorkspaceMode = {
   label: string;
   icon: IconGlyph;
   hint: string;
-  group: "Repository" | "Production" | "Discovery";
+  group: "Repository" | "Production" | "Discovery" | "Companions";
 };
 
 const palettes = ["Aurora", "Iris", "Ocean"] as const;
-const groups = ["Repository", "Production", "Discovery"] as const;
+const groups = ["Repository", "Production", "Discovery", "Companions"] as const;
 
 export function NovaShell({ modes, active, onSelect, project, children }: {
   modes: WorkspaceMode[];
