@@ -80,9 +80,9 @@
   .nova-actions { grid-row: 1; grid-column: 2; }
   .nova-grid, .nova-grid[data-inspector="true"] { grid-template-columns: minmax(0, 1fr); }
   .nova-sidebar { border-right: 0; border-bottom: 1px solid var(--nova-line); padding: .55rem; }
-  .nova-sidebar nav { display: flex; gap: .55rem; overflow-x: auto; padding: .1rem .15rem .35rem; }
+  .nova-sidebar nav { position: relative; display: flex; gap: .55rem; overflow-x: auto; padding: .1rem .15rem .35rem; }
   .nova-sidebar nav section { display: flex; gap: .25rem; }
-  .nova-sidebar nav h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nova-sidebar nav h2 { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nova-sidebar nav button, .nova-kit { width: auto; white-space: nowrap; }
   .nova-kit { flex: 0 0 auto; }
   .nova-palettes { margin: .1rem .35rem; }
