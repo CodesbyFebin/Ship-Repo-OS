@@ -13,6 +13,7 @@ import { runAuditJob } from "./repo-auditor";
 import { normalizeRepoUrl } from "./ingest";
 import type { AuditRepoMeta, RepoAudit } from "./audit-types";
 import { buildDemoScript, enhanceDemoVo, installCommand, type DemoStyle, type DemoTarget, type DemoVoice } from "./demo-engine";
+import { DEMO_TARGETS } from "./demo-shared";
 import type { VideoScript } from "./story-engine";
 
 export type DemoJobParams = {
@@ -24,7 +25,7 @@ export type DemoJobParams = {
 const DEMO_STAGES = ["queued", "ingesting", "auditing", "writing", "enhancing", "done"] as const;
 
 export function isDemoTarget(v: unknown): v is DemoTarget {
-  return v === 60 || v === 150 || v === 300;
+  return DEMO_TARGETS.some(({ seconds }) => seconds === v);
 }
 
 export function isDemoStyle(v: unknown): v is DemoStyle {
