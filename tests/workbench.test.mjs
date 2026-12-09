@@ -112,3 +112,14 @@ test("CLI audits working-tree files and never overwrites an existing export", ()
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("Markdown audit keeps confirmed gaps and missing evidence distinct", async () => {
+  const { auditMarkdown } = await import("../src/lib/shipos/workbench/report.mjs");
+  const result = auditWorkbench(makeSnapshot({ paths: ["README.md"], complete: true }));
+  const report = auditMarkdown(result);
+  assert.match(report, /## Failed \(\d+\)/);
+  assert.match(report, /## Unverified \(\d+\)/);
+  assert.ok(report.indexOf("## Failed") < report.indexOf("## Unverified"));
+  assert.match(report, /If the gap is confirmed:/);
+  assert.equal((report.match(/^- \*\*/gm) ?? []).length, result.findings.length);
+});

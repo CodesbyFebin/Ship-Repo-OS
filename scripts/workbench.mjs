@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { auditMarkdown } from "../src/lib/shipos/workbench/report.mjs";
 import { auditWorkbench } from "../src/lib/shipos/workbench/checks.mjs";
 import { makeSnapshot, normalizePath, parseIdentity, readmePath } from "../src/lib/shipos/workbench/evidence.mjs";
 import { bannerSvg, buildPack } from "../src/lib/shipos/workbench/pack.mjs";
@@ -11,18 +12,18 @@ import { runTool, TOOLS } from "../src/lib/shipos/workbench/tools.mjs";
 
 const help = `ShipOS Workbench
 
-  node scripts/workbench.mjs audit [directory] [--metadata metadata.json] [--minimum 70]
+  node scripts/workbench.mjs audit [directory] [--metadata metadata.json] [--minimum 70] [--format json|markdown]
   node scripts/workbench.mjs pack --repo owner/repo --out new-directory [--description "text"] [--against git-directory]
   node scripts/workbench.mjs media (--repo owner/repo | --brand "Project title") --out new-directory [--description "text"]
   node scripts/workbench.mjs tools
   node scripts/workbench.mjs tool <tool-id> [--input "text" | --file path]
 
-Audit reads a Git working tree and writes JSON to stdout. Media requires FFmpeg with librsvg and libx264.
+Audit reads a Git working tree and writes JSON or Markdown to stdout. Media requires FFmpeg with librsvg and libx264.
 Pack and media require a new output directory. Input to tool defaults to stdin.`;
 
 const arg = { type: "string" };
 const commands = {
-  audit: { metadata: arg, minimum: arg },
+  audit: { metadata: arg, minimum: arg, format: arg },
   pack: { repo: arg, out: arg, description: arg, against: arg },
   media: { repo: arg, brand: arg, out: arg, description: arg },
   tools: {},
@@ -126,7 +127,10 @@ function main([command, ...args]) {
       const minimum = values.minimum === undefined ? 0 : Number(values.minimum);
       if (!Number.isInteger(minimum) || minimum < 0 || minimum > 100) throw new Error("--minimum must be an integer between 0 and 100.");
       const audit = auditWorkbench(makeSnapshot({ paths, files: loadEvidence(root, paths), complete: true, metadata }));
-      console.log(JSON.stringify(audit, null, 2));
+      const format = values.format ?? "json";
+      if (format === "markdown") process.stdout.write(auditMarkdown(audit));
+      else if (format === "json") console.log(JSON.stringify(audit, null, 2));
+      else throw new Error("--format must be json or markdown.");
       if ((audit.score ?? 0) < minimum) process.exitCode = 2;
       break;
     }

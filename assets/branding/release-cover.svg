@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="rcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#rcGrad)"/>
+  <circle cx="1600" cy="200" r="400" fill="rgba(139,92,246,0.08)"/>
+  <circle cx="200" cy="900" r="300" fill="rgba(99,102,241,0.06)"/>
+  <circle cx="1500" cy="850" r="200" fill="rgba(167,139,250,0.05)"/>
+  <text x="960" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="120" font-weight="bold" fill="white">ShipOS</text>
+  <text x="960" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" fill="rgba(255,255,255,0.7)">Release v1.0</text>
+  <text x="960" y="640" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="rgba(255,255,255,0.4)">A Modern Open-Source Operating System</text>
+</svg>
