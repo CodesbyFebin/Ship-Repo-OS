@@ -4,7 +4,7 @@ Audit a GitHub repository, build a launch kit from evidence, and plan a demo you
 
 ![ShipOS terminal walkthrough showing a local audit, a version bump, and the Workbench utility count](docs/media/workbench-demo.gif)
 
-[Open Workbench](https://codesbyfebin.github.io/Ship-Repo-OS/) · [Quick start](#quick-start) · [100+ features](docs/feature-index.md) · [50+ README widgets](docs/readme-widgets.md) · [Three-minute recording guide](docs/demo-recording.md) · [Static banner](docs/media/shipos-readme-banner.png)
+[Open Workbench](https://codesbyfebin.github.io/Ship-Repo-OS/) · [Quick start](#quick-start) · [100+ features](docs/feature-index.md) · [50+ README widgets](docs/readme-widgets.md) · [Three-minute recording guide](docs/demo-recording.md) · [Static banner](docs/media/shipos-readme-banner.png) · [Branding kit](assets/branding/dimension-specs.md)
 
 [![CI](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/CodesbyFebin/Ship-Repo-OS/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/CodesbyFebin/Ship-Repo-OS?style=flat-square)](https://github.com/CodesbyFebin/Ship-Repo-OS/stargazers)

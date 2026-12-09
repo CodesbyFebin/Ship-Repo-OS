@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="shiposGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#shiposGrad)" filter="url(#shadow)"/>
+  <text x="256" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="200" font-weight="bold" fill="white">S</text>
+  <text x="256" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="300" fill="rgba(255,255,255,0.9)">ShipOS</text>
+</svg>
