@@ -267,7 +267,7 @@ Run the server as a trusted single-instance demo. The shared job, project, and d
 
 ## Repository audit
 
-At `a69dec9`, the local Workbench audit scored **83/100**. It found **33 passing, 0 failing, and 7 unverified checks** using checkout evidence. Review the [audit notes](docs/readme-upgrade-audit.md) for the gaps and reproduction command.
+At `5447fa1`, the local Workbench audit scored **83/100**. It found **33 passing, 0 failing, and 7 unverified checks** using checkout evidence. Review the [audit notes](docs/readme-upgrade-audit.md) for the gaps and reproduction command.
 
 ## Proof ledger
 

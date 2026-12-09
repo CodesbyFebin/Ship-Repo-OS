@@ -7,7 +7,7 @@ import type { AuditCategory, AuditCheck, ReadmeAudit, ReadmeStats } from "./upgr
 import { auditTier } from "./upgrade-types";
 
 function countWords(md: string): number {
-  return md.replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+  return md.replace(/<[^<>]+>/g, " ").split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 }
 
 function codeBlockContents(md: string): string[] {
@@ -464,10 +464,10 @@ function computeStats(md: string): ReadmeStats {
   return {
     words: countWords(md),
     h2Count: (md.match(/^##\s+/gm) ?? []).length,
-    badgeCount: (md.match(/!\[[^\]]*\]\(https:\/\/img\.shields\.io/g) ?? []).length,
-    links: (md.match(/\]\((https?:\/\/[^)]+)\)/g) ?? []).length,
+    badgeCount: (md.match(/!\[[^\[\]\r\n]*\]\(https:\/\/img\.shields\.io/g) ?? []).length,
+    links: (md.match(/\]\((https?:\/\/[^\]\r\n)]+)\)/g) ?? []).length,
     codeBlocks: (md.match(/```/g) ?? []).length / 2,
-    images: (md.match(/!\[[^\]]*\]\(/g) ?? []).length,
+    images: (md.match(/!\[[^\[\]\r\n]*\]\(/g) ?? []).length,
     chars: md.length,
   };
 }

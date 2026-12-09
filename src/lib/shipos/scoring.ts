@@ -61,14 +61,14 @@ function scoreReadmeFeatures(readme: string): { score: number; tier: Scores["rea
 
 function scoreSeo(readme: string, repo: RepoData, narrative: Narrative): { score: number; checks: ScoreCheck[] } {
   const words = countWords(readme);
-  const h1 = readme.match(/^#\s+(.+)$/m)?.[1] ?? "";
+  const h1 = readme.match(/^#[ \t]+([^\s][^\r\n]*)$/m)?.[1] ?? "";
   const h2Count = (readme.match(/^##\s+/gm) ?? []).length;
   const first100 = readme
     .slice(0, readme.search(/^##\s/m) > 0 ? readme.search(/^##\s/m) : 1200)
     .toLowerCase();
   const keyword = (narrative.keywords[0] ?? repo.repo).toLowerCase();
-  const linkCount = (readme.match(/\]\((https?:\/\/[^)]+)\)/g) ?? []).length;
-  const imgAlts = [...readme.matchAll(/!\[([^\]]*)\]/g)].map((m) => m[1]);
+  const linkCount = (readme.match(/\]\((https?:\/\/[^\]\r\n)]+)\)/g) ?? []).length;
+  const imgAlts = [...readme.matchAll(/!\[([^\[\]\r\n]*)\]/g)].map((m) => m[1]);
   const altOk = imgAlts.length === 0 || imgAlts.every((a) => a.trim().length >= 3);
 
   const checks: ScoreCheck[] = [

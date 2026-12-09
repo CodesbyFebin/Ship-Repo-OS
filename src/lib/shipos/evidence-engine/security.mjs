@@ -74,7 +74,7 @@ export function listWorkflowPaths(files) {
 export function parseActionRefs(content) {
   const refs = [];
   for (const line of String(content).split(/\r?\n/)) {
-    const match = /^\s*-?\s*uses:\s*["']?([^"'\s#]+)/.exec(line);
+    const match = /^uses:\s*["']?([^"'\s#]+)/.exec(line.trimStart().replace(/^-[ \t]+/, ""));
     if (match) refs.push(match[1]);
   }
   return refs;

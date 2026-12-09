@@ -12,21 +12,19 @@ import {
   IngestionError,
 } from "./scrape";
 import { db } from "@/lib/db";
+import { parseIdentity } from "./workbench/evidence.mjs";
 
 export { RepoNotFoundError, IngestionError };
 
 /** Accept `owner/repo`, `github.com/owner/repo`, `https://github.com/owner/repo(.git)` */
 export function normalizeRepoUrl(input: string): { owner: string; repo: string; url: string } {
-  let s = input.trim().replace(/\.git$/, "").replace(/\/+$/, "");
-  const m = s.match(/github\.com[/:]([^/]+)\/([^/?#]+)/i);
-  if (m) {
-    return { owner: m[1], repo: m[2], url: `https://github.com/${m[1]}/${m[2]}` };
+  try {
+    const raw = input.trim().replace(/^(?:https?:\/\/github\.com\/|git@github\.com:|github\.com[/:])/i, "");
+    const [owner, repo] = raw.split(/[/?#]/, 2);
+    return parseIdentity(`${owner ?? ""}/${repo ?? ""}`);
+  } catch {
+    throw new IngestionError("Invalid repository. Use https://github.com/owner/repo");
   }
-  const short = s.match(/^([\w.-]+)\/([\w.-]+)$/);
-  if (short) {
-    return { owner: short[1], repo: short[2], url: `https://github.com/${short[1]}/${short[2]}` };
-  }
-  throw new IngestionError("Invalid repository. Use https://github.com/owner/repo");
 }
 
 const COMMIT_TYPE_RE = /^(\w+)(\([^)]*\))?!?:\s/;
@@ -393,7 +391,7 @@ async function ingestRepoLive(url: string): Promise<RepoData> {
     scrapeTree(owner, repo, branch, ".github/workflows"),
     scrapeCommits(owner, repo, branch, 1),
     scrapeCommits(owner, repo, branch, 2),
-    tryRestApi(`/repos/${owner}/${repo}`),
+    tryRestApi("repos", owner, repo),
   ]);
 
   const rootFiles = [...new Set([...rootTree.map((t) => t.name), ...meta.rootSpecialFiles])];
@@ -416,7 +414,7 @@ async function ingestRepoLive(url: string): Promise<RepoData> {
       return null;
     })(),
     envCandidate ? fetchRaw(owner, repo, branch, envCandidate) : Promise.resolve(null),
-    tryRestApi(`/repos/${owner}/${repo}/languages`),
+    tryRestApi("repos", owner, repo, "languages"),
   ]);
 
   // Manifest

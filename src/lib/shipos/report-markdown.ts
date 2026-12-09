@@ -44,7 +44,7 @@ export function buildReportMarkdown(job: AuditJobResponse): string {
     .sort((a, b) => b.weight - a.weight);
   if (lost.length) {
     lines.push(`## Points lost — exactly where they went`, ``, `| Points | Check | Category | Evidence |`, `| --- | --- | --- | --- |`);
-    for (const ch of lost) lines.push(`| -${ch.weight} | ${ch.label} | ${ch.category} | ${ch.detail.replace(/\|/g, "\\|")} |`);
+    for (const ch of lost) lines.push(`| -${ch.weight} | ${ch.label} | ${ch.category} | ${ch.detail.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")} |`);
     lines.push(``);
   }
 

@@ -203,7 +203,7 @@ function verifyClaim(c: { claim: string; category: ClaimEntry["category"]; evide
 
   // ── Traction claims: the cardinal sin. REJECT unless it is literally about stars.
   if (TRACTION_RE.test(claimText) && !/star/.test(claimText)) {
-    const starMatch = claimText.match(/(\d[\d.,]*[km]?)\+?\s*stars?/);
+    const starMatch = claimText.match(/\b(\d[\d.,]{0,20}[km]?)\+?[ \t]{0,16}stars?\b/);
     if (starMatch) {
       const n = parseFloat(starMatch[1].replace(/,/g, "")) * (starMatch[1].endsWith("k") ? 1000 : 1);
       if (repo.stars >= n) {
@@ -215,7 +215,7 @@ function verifyClaim(c: { claim: string; category: ClaimEntry["category"]; evide
 
   // ── Star claims
   if (/star/.test(claimText)) {
-    const starMatch = claimText.match(/(\d[\d.,]*[km]?)\+?\s*stars?/);
+    const starMatch = claimText.match(/\b(\d[\d.,]{0,20}[km]?)\+?[ \t]{0,16}stars?\b/);
     if (starMatch) {
       const n = parseFloat(starMatch[1].replace(/,/g, "")) * (starMatch[1].endsWith("k") ? 1000 : 1);
       return repo.stars >= n

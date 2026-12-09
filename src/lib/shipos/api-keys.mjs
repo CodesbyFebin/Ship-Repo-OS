@@ -10,6 +10,7 @@ export function sha256Hex(value) {
   return createHash("sha256").update(String(value), "utf8").digest("hex");
 }
 
+// Generated API keys have about 184 bits of entropy. The digest supports indexed lookup.
 export function hashApiKey(secret) {
   return sha256Hex(secret);
 }
@@ -23,9 +24,11 @@ export function isPlainApiKey(stored) {
 }
 
 export function safeEqualString(left, right) {
-  const a = Buffer.from(sha256Hex(left ?? ""), "hex");
-  const b = Buffer.from(sha256Hex(right ?? ""), "hex");
-  return timingSafeEqual(a, b);
+  const a = Buffer.from(left ?? "", "utf8");
+  const b = Buffer.from(right ?? "", "utf8");
+  const padded = Buffer.alloc(a.length);
+  b.copy(padded);
+  return timingSafeEqual(a, padded) && a.length === b.length;
 }
 
 export function readAdminToken(headers) {

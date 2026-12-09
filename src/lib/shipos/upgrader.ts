@@ -115,7 +115,7 @@ Return the STRICT JSON narrative now.`;
 // ── Layer 4: The deterministic 100/100 composer ──────────────────────────────
 
 function esc(s: string): string {
-  return s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  return s.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
 function prerequisitesBlock(repo: RepoData): string {

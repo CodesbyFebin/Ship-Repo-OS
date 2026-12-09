@@ -32,16 +32,27 @@ const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+function githubPath(...segments: string[]): string {
+  return "/" + segments.flatMap(segment => segment.split("/")).filter(Boolean).map(encodeURIComponent).join("/");
+}
+
 async function fetchText(
-  url: string,
+  host: "github" | "raw",
+  path: string,
   timeoutMs = 15000,
   retries = 2,
+  page?: number,
 ): Promise<{ status: number; body: string }> {
+  const url = new URL(host === "raw" ? "https://raw.githubusercontent.com" : "https://github.com");
+  url.pathname = path;
+  if (page !== undefined) url.searchParams.set("page", String(page));
+  const requestUrl = url.toString();
   let lastStatus = 0;
   let lastBody = "";
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const res = await fetch(url, {
+      const res = await fetch(requestUrl, {
+        redirect: "error",
         headers: {
           "User-Agent": UA,
           Accept: "text/html,application/json;q=0.9,*/*;q=0.8",
@@ -137,7 +148,7 @@ export interface ScrapedMeta {
 /** Parse github.com/{owner}/{repo} — the overview page. */
 export async function scrapeRepoPage(owner: string, repo: string): Promise<ScrapedMeta> {
   const url = `https://github.com/${owner}/${repo}`;
-  const { status, body } = await fetchText(url);
+  const { status, body } = await fetchText("github", githubPath(owner, repo));
   if (status === 404) throw new RepoNotFoundError(url);
   if (status !== 200) throw new IngestionError(`GitHub returned HTTP ${status} for ${url}`);
 
@@ -216,9 +227,8 @@ export interface ScrapedTreeItem {
 
 /** Parse github.com/{owner}/{repo}/tree/{branch}[/{path}] — a real directory listing. */
 export async function scrapeTree(owner: string, repo: string, branch: string, path = ""): Promise<ScrapedTreeItem[]> {
-  const url = `https://github.com/${owner}/${repo}/tree/${branch}${path ? `/${path}` : ""}`;
   try {
-    const { status, body } = await fetchText(url);
+    const { status, body } = await fetchText("github", githubPath(owner, repo, "tree", branch, path));
     if (status !== 200) return [];
     const payload = extractEmbeddedPayload(body);
     if (!payload) return [];
@@ -245,9 +255,8 @@ export interface ScrapedCommit {
 
 /** Parse github.com/{owner}/{repo}/commits/{branch}?page=N — real commits. */
 export async function scrapeCommits(owner: string, repo: string, branch: string, page = 1): Promise<ScrapedCommit[]> {
-  const url = `https://github.com/${owner}/${repo}/commits/${branch}?page=${page}`;
   try {
-    const { status, body } = await fetchText(url);
+    const { status, body } = await fetchText("github", githubPath(owner, repo, "commits", branch), 15000, 2, page);
     if (status !== 200) return [];
     const payload = extractEmbeddedPayload(body);
     if (!payload) return [];
@@ -278,7 +287,7 @@ export async function scrapeCommits(owner: string, repo: string, branch: string,
 export async function fetchRaw(owner: string, repo: string, branch: string, path: string): Promise<string | null> {
   try {
     const { status, body } = await fetchText(
-      `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path.replace(/^\/+/, "")}`,
+      "raw", githubPath(owner, repo, branch, path),
       12000
     );
     if (status === 200 && body.length < 2_000_000) return body;
@@ -296,11 +305,14 @@ function parseCount(s: string): number {
 }
 
 /** Optional REST API enhancement when GITHUB_TOKEN is set. Returns null on any failure. */
-export async function tryRestApi(path: string): Promise<Record<string, unknown> | null> {
+export async function tryRestApi(...segments: string[]): Promise<Record<string, unknown> | null> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) return null;
   try {
-    const res = await fetch(`https://api.github.com${path}`, {
+    const url = new URL("https://api.github.com");
+    url.pathname = githubPath(...segments);
+    const res = await fetch(url, {
+      redirect: "error",
       headers: {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
