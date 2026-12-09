@@ -1,3 +1,4 @@
+import { downloadRecording } from "../src/lib/shipos/canvas-recording.mjs";
 import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { CompanionLibrary } from "../src/components/shipos/production/companion-desk";
@@ -87,12 +88,7 @@ function objectInput(id) {
 }
 
 function download(name, data, type) {
-  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadRecording(data instanceof Blob ? data : new Blob([data], { type }), name);
 }
 
 function showFindings() {

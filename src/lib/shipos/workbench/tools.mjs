@@ -7,7 +7,7 @@ const unique = (values) => [...new Set(values)];
 const pretty = (value) => JSON.stringify(value, null, 2);
 const readJson = (text) => JSON.parse(text);
 const plain = (text) => text.trim().replace(/\s+/g, " ");
-const markdownCell = (text) => text.replace(/\|/g, "\\|");
+const markdownCell = (text) => text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 const parseVersion = (value) => {
   const match = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(value);
   if (!match) throw new Error("Use a stable semantic version such as 1.4.2.");

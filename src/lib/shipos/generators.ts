@@ -22,7 +22,7 @@ import { chatJson } from "./llm";
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 export function countWords(md: string): number {
-  return md.replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
+  return md.replace(/<[^<>]+>/g, " ").split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length;
 }
 
 function fmtSec(total: number): string {
@@ -32,7 +32,7 @@ function fmtSec(total: number): string {
 }
 
 function esc(s: string): string {
-  return s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  return s.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
 const GRADIENTS = [
@@ -372,7 +372,7 @@ function forgeReadme(repo: RepoData, ledger: ClaimLedger, narrative: Narrative, 
 
   const scriptRows = Object.entries(repo.manifest?.scripts ?? {})
     .slice(0, 10)
-    .map(([k, v]) => `| \`${k}\` | \`${v.replace(/\|/g, "\\|")}\` |`);
+    .map(([k, v]) => `| \`${k}\` | \`${v.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")}\` |`);
 
   const semanticRows = Object.entries(semantic)
     .sort((a, b) => b[1] - a[1])
