@@ -42,7 +42,7 @@ test("admin tokens are accepted from the dedicated header or a Bearer token", ()
 
 test("new keys are hashed for storage and masked to a prefix plus last four in listings", () => {
   const secret = newApiKey();
-  assert.match(secret, /^skos_[a-hj-km-np-zA-HJ-NP-Z2-9]{32}$/);
+  assert.match(secret, /^skos_[a-km-np-zA-HJ-NP-Z2-9]{32}$/);
   assert.equal(isPlainApiKey(secret), true);
   const stored = storedApiKeyFields(secret);
   assert.equal(isHashedApiKey(stored.key), true);

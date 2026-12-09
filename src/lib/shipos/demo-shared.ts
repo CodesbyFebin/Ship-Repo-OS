@@ -2,7 +2,7 @@
 // ShipOS — Demo Maker engine, shared half (client-safe: no SDK imports).
 // ("the /brag answer, long-form").
 // repo URL + optional audit → a cinematic demo VideoScript: 10 scenes / ~300s,
-// 7 scenes / ~150s, or 4 scenes / ~60s. Deterministic template first, LLM
+// 8 scenes / 180s, 7 scenes / ~150s, or 4 scenes / ~60s. Deterministic template first, LLM
 // voiceover enhancement second — the demo never breaks.
 // Same VideoScene contract as the Story Engine, so the canvas player, the
 // SchemaEditor, the WebM recorder and the Render Cloud all speak it.
@@ -22,11 +22,12 @@ export const DEMO_STYLES: { id: DemoStyle; label: string; hint: string }[] = [
   { id: "product", label: "Product", hint: "customer-facing — benefits + quickstart" },
 ];
 
-export type DemoTarget = 60 | 150 | 300;
+export type DemoTarget = 60 | 150 | 180 | 300;
 
 export const DEMO_TARGETS: { seconds: DemoTarget; label: string; scenes: number }[] = [
   { seconds: 60, label: "60s · teaser", scenes: 4 },
   { seconds: 150, label: "150s · mid cut", scenes: 7 },
+  { seconds: 180, label: "180s · three-minute demo", scenes: 8 },
   { seconds: 300, label: "300s · full demo", scenes: 10 },
 ];
 
@@ -312,7 +313,7 @@ export function buildDemoScript(
   audit: RepoAudit | null,
   opts: { targetSeconds: DemoTarget; style: DemoStyle },
 ): VideoScript {
-  const target = DEMO_TARGETS.find((t) => t.seconds === opts.targetSeconds) ?? DEMO_TARGETS[2];
+  const target = DEMO_TARGETS.find((t) => t.seconds === opts.targetSeconds) ?? DEMO_TARGETS.at(-1)!;
   const ctx: SceneCtx = {
     name: `${repo.owner}/${repo.repo}`,
     repo,
@@ -323,10 +324,15 @@ export function buildDemoScript(
 
   const pool = TEMPLATES.filter((t) => !t.needsAudit || audit);
   const count = Math.min(target.scenes, pool.length);
-  const chosen = pool.slice(0, count);
+  const isThreeMinuteCut = target.seconds === 180;
+  const chosen = isThreeMinuteCut ? [...pool.slice(0, count - 1), pool.at(-1)!] : pool.slice(0, count);
+  let elapsed = 0;
 
   const scenes: VideoScene[] = chosen.map((t, i) => {
-    const dur = sceneDuration(opts.targetSeconds, count, i);
+    const dur = isThreeMinuteCut && i === count - 1
+      ? target.seconds - elapsed
+      : sceneDuration(target.seconds, count, i);
+    elapsed += dur;
     const built = t.build(ctx, dur);
     // Trim or pad VO lines to fit the scene duration honestly.
     const want = voCount(dur);
