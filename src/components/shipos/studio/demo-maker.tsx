@@ -2,7 +2,7 @@
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DemoMaker — one command: repo URL → 5-minute demo film.
-// Paste a URL, pick a cut (60s / 150s / 300s) and a style; the pipeline ingests
+// Paste a URL, pick a cut (60s / 150s / 180s / 300s) and a style; the pipeline ingests
 // the repo, runs the audit if the repo doesn't have one (audit before filming),
 // writes the scene schema, then the LLM rewrites the voiceover (template
 // fallback stands). The player, SchemaEditor, WebM recorder, SRT/VTT/brief

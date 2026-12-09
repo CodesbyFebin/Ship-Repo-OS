@@ -126,9 +126,22 @@ export function startCanvasRecording(canvas, { audioTrack, videoBitsPerSecond })
   }
 }
 
+/** @param {Blob} blob */
+export function createLocalBlobUrl(blob) {
+  const url = URL.createObjectURL(blob);
+  const prefix = `blob:${location.origin}/`;
+  const identifier = url.slice(prefix.length);
+  const escaped = encodeURIComponent(identifier);
+  if (!url.startsWith(prefix) || !identifier || identifier !== escaped) {
+    URL.revokeObjectURL(url);
+    throw new Error("The browser did not create a valid local media URL.");
+  }
+  return prefix + escaped;
+}
+
 /** @param {Blob} blob @param {string} filename */
 export function downloadRecording(blob, filename) {
-  const url = URL.createObjectURL(blob);
+  const url = createLocalBlobUrl(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
