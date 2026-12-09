@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import { auditMarkdown } from "../src/lib/shipos/workbench/report.mjs";
 import { auditWorkbench } from "../src/lib/shipos/workbench/checks.mjs";
 import { makeSnapshot, parseIdentity, readmePath } from "../src/lib/shipos/workbench/evidence.mjs";
 import { buildPack } from "../src/lib/shipos/workbench/pack.mjs";
@@ -122,6 +123,7 @@ function runAudit() {
 bind("audit-form", "submit", runAudit);
 el("audit-filter").addEventListener("change", showFindings);
 bind("save-audit", "click", () => download("shipos-audit.json", JSON.stringify(audit, null, 2), "application/json"));
+bind("save-audit-markdown", "click", () => download("shipos-audit.md", auditMarkdown(audit), "text/markdown;charset=utf-8"));
 bind("audit-example", "click", () => {
   el("inventory").value = "README.md\nLICENSE\nCONTRIBUTING.md\npackage.json\nbun.lock\ntests/example.test.js";
   el("readme").value = "# Example project\n\n## Overview\n\nA small sample for the ShipOS audit.\n\n## Quick start\n\nRun the project from a checkout.\n\n## Usage\n\nSee the example test.\n\n## License\n\nSee [LICENSE](LICENSE).";
